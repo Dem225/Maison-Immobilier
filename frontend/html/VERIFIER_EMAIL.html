@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vérification de l'email — Ivoire Toit</title>
+</head>
+<body>
+  <p>Vérification de votre email en cours…</p>
+  <script>
+    (function () {
+      var token = new URLSearchParams(window.location.search).get('token') || '';
+      var target = '/#/verifier-email' + (token ? '?token=' + encodeURIComponent(token) : '');
+      window.location.replace(target);
+    }());
+  </script>
+</body>
+</html>

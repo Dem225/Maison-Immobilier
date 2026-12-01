@@ -1,0 +1,275 @@
+/* Reset, layout, header, footer, notifications */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+h1, h2, h3, h4, p { margin: 0; }
+h1, h2, h3 { font-weight: 600; letter-spacing: -0.03em; line-height: 1.02; }
+ul { margin: 0; padding: 0; list-style: none; }
+
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+
+/* ---------- En-tête ---------- */
+/* Barre de navigation « Liquid Glass » (style iOS 26) :
+   transparente en haut de page, verre translucide quand on défile,
+   flou + saturation du contenu dessous, liseré lumineux, flottante. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  width: 100%;
+  padding: 12px var(--gutter);
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    backdrop-filter 0.35s ease,
+    -webkit-backdrop-filter 0.35s ease;
+}
+/* Effet « scroll edge » : le verre n'apparaît que quand du contenu passe dessous. */
+.site-header.is-scrolled {
+  background: var(--glass);
+  border-bottom-color: var(--glass-border);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+}
+/* Repli si le navigateur ne supporte pas backdrop-filter. */
+@supports not (backdrop-filter: blur(1px)) {
+  .site-header.is-scrolled,
+  body[data-page="home"] .site-header.is-scrolled { background: var(--card); border-color: var(--border); }
+  .mobile-nav { background: var(--card); }
+}
+/* Accessibilité : transparence réduite / mouvement réduit. */
+@media (prefers-reduced-transparency: reduce) {
+  .site-header.is-scrolled,
+  body[data-page="home"] .site-header.is-scrolled {
+    background: var(--card);
+    border-color: var(--border);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .mobile-nav {
+    background: var(--card);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header { transition: none; }
+}
+.header-inner {
+  max-width: var(--container);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.brand { display: inline-flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.brand-mark {
+  width: 32px; height: 32px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  display: grid; place-items: center;
+  font-size: 13px; font-weight: 800; letter-spacing: -0.03em;
+}
+.brand-name { font-size: 20px; font-weight: 700; letter-spacing: -0.03em; }
+.main-nav { display: flex; align-items: center; gap: 12px; }
+.main-nav a {
+  color: var(--nav);
+  font-size: 15px;
+  padding: 9px 16px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.main-nav a:hover { color: #fff; background: rgba(255, 255, 255, 0.06); }
+/* Marqueur de page active — bouton « Liquid Glass » transparent (iOS 26). */
+.main-nav a[aria-current="page"] {
+  color: #fff;
+  background: var(--glass);
+  border-color: var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04),
+    0 2px 10px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+}
+@supports not (backdrop-filter: blur(1px)) {
+  .main-nav a[aria-current="page"] { background: var(--card-2); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .main-nav a[aria-current="page"],
+  .mobile-nav a[aria-current="page"] {
+    background: var(--card-2);
+    border-color: var(--border);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+.header-actions { display: flex; align-items: center; gap: 10px; }
+#menu-toggle { display: none; }
+.mobile-nav { display: none; }
+
+body[data-page="home"] .site-header {
+  position: fixed;
+  top: 20px;
+  left: 0;
+  right: 0;
+  padding: 14px 48px;
+  background: transparent;
+  border: 0;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+/* Accueil : verre flottant (capsule) quand on défile. */
+body[data-page="home"] .site-header.is-scrolled {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  width: auto;
+  left: 16px;
+  right: 16px;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+}
+body[data-page="home"] .header-inner { max-width: none; }
+
+/* ---------- Pied de page ---------- */
+.site-footer {
+  margin-top: var(--section-gap);
+  border-top: 1px solid var(--border);
+  padding: 40px var(--gutter) 46px;
+  background: var(--bg);
+}
+.footer-inner {
+  max-width: var(--container);
+  margin-inline: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px 32px;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+.footer-inner a:hover { color: #fff; }
+.footer-brand { font-weight: 600; color: var(--nav); }
+
+/* ---------- Structure de page ---------- */
+.page-head { padding: 86px 0 56px; }
+.page-head .eyebrow { margin-bottom: 22px; }
+.page-head h1 { font-size: clamp(38px, 5.5vw, 76px); max-width: 900px; }
+.page-head p { margin-top: 24px; max-width: 620px; color: var(--muted); font-size: 16px; }
+.section { margin-top: var(--section-gap); }
+.section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; margin-bottom: 40px; }
+.section-head h2 { font-size: clamp(36px, 5vw, 60px); }
+.eyebrow {
+  display: inline-flex; align-items: center;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  padding: 8px 18px;
+  font-size: 14px;
+  color: var(--nav);
+}
+.lead { color: var(--muted); font-size: 16px; }
+
+/* ---------- Notifications ---------- */
+#toast-root {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: min(360px, calc(100vw - 40px));
+}
+.toast {
+  background: #fff;
+  color: #0b1220;
+  border-radius: 14px;
+  padding: 14px 18px;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+  animation: toast-in 0.22s ease both;
+}
+.toast--error { background: var(--danger); color: #240505; }
+.toast--success { background: var(--success); color: #062611; }
+.toast.is-leaving { opacity: 0; transform: translateY(8px); transition: 0.25s; }
+@keyframes toast-in { from { opacity: 0; transform: translateY(12px); } }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 900px) {
+  .main-nav, .header-actions > .btn:not(#menu-toggle) { display: none; }
+  #menu-toggle { display: inline-flex; }
+  .mobile-nav {
+    display: none;
+    position: absolute; top: 100%; left: var(--gutter); right: var(--gutter);
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    box-shadow:
+      0 24px 60px rgba(0, 0, 0, 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+  }
+  .mobile-nav.is-open { display: flex; }
+  .mobile-nav a, .mobile-nav button {
+    padding: 12px 14px;
+    border-radius: 12px;
+    color: var(--nav);
+    background: transparent;
+    border: 0;
+    text-align: left;
+    font-size: 15px;
+  }
+  .mobile-nav a:hover, .mobile-nav button:hover { background: var(--card-2); color: #fff; }
+  /* Marqueur de page active — bouton « Liquid Glass » transparent (iOS 26). */
+  .mobile-nav a[aria-current="page"] {
+    color: #fff;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(14px) saturate(180%);
+    -webkit-backdrop-filter: blur(14px) saturate(180%);
+  }
+  body[data-page="home"] .site-header { padding: 20px var(--gutter); }
+  body[data-page="home"] .header-inner { max-width: var(--container); }
+}
+@media (max-width: 640px) {
+  :root { --section-gap: 74px; --card-gap: 20px; }
+  .section-head { flex-direction: column; align-items: flex-start; }
+  .page-head { padding: 56px 0 36px; }
+}

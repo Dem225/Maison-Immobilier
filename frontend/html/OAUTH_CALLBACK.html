@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connexion Google — Ivoire Toit</title>
+</head>
+<body style="background:#050505;color:#fff;font-family:system-ui,sans-serif;padding:40px">
+  <p id="status">Finalisation de la connexion…</p>
+  <script type="module">
+    import { api } from '/js/core/api.js';
+    import * as session from '/js/core/session.js';
+
+    const status = document.getElementById('status');
+    const params = new URLSearchParams(window.location.hash.slice(1));
+    const access = params.get('access_token');
+    const refresh = params.get('refresh_token');
+
+    function fail() {
+      session.clear();
+      status.innerHTML = 'Connexion impossible. <a style="color:#2F6BFF" href="/#/connexion">Retour à la connexion</a>';
+    }
+
+    if (!access || !refresh) {
+      fail();
+    } else {
+      session.setTokens({ access_token: access, refresh_token: refresh });
+      try {
+        session.setUser(await api('/auth/me'));
+        window.location.replace('/#/compte?oauth=1');
+      } catch {
+        fail();
+      }
+    }
+  </script>
+</body>
+</html>

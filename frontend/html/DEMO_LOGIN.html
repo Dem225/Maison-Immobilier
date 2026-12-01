@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connexion démo — Ivoire Toit</title>
+</head>
+<body>
+  <p id="status">Connexion en cours…</p>
+  <script>
+    const COMPTES = {
+      admin: ['demo-admin@ivoiretoit.ci', '/admin'],
+      seller1: ['demo-seller1@ivoiretoit.ci', '/publier'],
+      seller2: ['demo-seller2@ivoiretoit.ci', '/publier'],
+      seller3: ['demo-seller3@ivoiretoit.ci', '/publier'],
+      buyer1: ['demo-buyer1@ivoiretoit.ci', '/favoris'],
+      buyer2: ['demo-buyer2@ivoiretoit.ci', '/favoris'],
+    };
+    const MOT_DE_PASSE = 'TempPass123!';
+    const status = document.getElementById('status');
+
+    async function connecte() {
+      const cle = new URLSearchParams(location.search).get('compte') || 'admin';
+      const [email, destination] = COMPTES[cle] || COMPTES.admin;
+      const base = window.location.origin + '/api/v1';
+      try {
+        const reponse = await fetch(base + '/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ email, password: MOT_DE_PASSE }),
+        });
+        if (!reponse.ok) throw new Error('Connexion refusée (' + reponse.status + ') pour ' + email);
+        const jetons = await reponse.json();
+        const profilReponse = await fetch(base + '/auth/me', {
+          headers: { Authorization: 'Bearer ' + jetons.access_token, Accept: 'application/json' },
+        });
+        const user = await profilReponse.json();
+        localStorage.setItem('ivoiretoit.session.v2', JSON.stringify({
+          access: jetons.access_token,
+          refresh: jetons.refresh_token,
+          user,
+        }));
+        location.replace('/#' + destination);
+      } catch (erreur) {
+        status.textContent = erreur.message;
+      }
+    }
+
+    connecte();
+  </script>
+</body>
+</html>

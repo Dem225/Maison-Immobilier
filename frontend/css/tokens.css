@@ -1,0 +1,62 @@
+/* IVOIRE TOIT — design tokens (noir / blanc / bleu) */
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("./fonts/plus-jakarta-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("./fonts/plus-jakarta-sans-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  /* Couleurs */
+  --bg: #050505;
+  --card: #111214;
+  --card-2: #16181b;
+  --border: #26282c;
+  --border-strong: #3a3d42;
+  --field-bg: #1a1c1f;
+  --field-border: #2e3136;
+  --text: #ffffff;
+  --muted: #9aa0a6;
+  --nav: #c9ccd1;
+  --accent: #2f6bff;
+  --accent-hover: #1f57e0;
+  --light-bg: #dceafb;
+  --light-title: #0b1220;
+  --light-text: #33475f;
+  --light-label: #4a5e78;
+  --light-line: #b7cbe6;
+  --glass: rgba(18, 18, 18, 0.5);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --danger: #ff8a8a;
+  --success: #8affb4;
+
+  /* Formes */
+  --radius-hero: 36px;
+  --radius-light: 40px;
+  --radius-card: 28px;
+  --radius-image: 18px;
+  --radius-band: 24px;
+  --radius-search: 28px;
+  --radius-field: 14px;
+  --radius-pill: 999px;
+
+  /* Rythme */
+  --container: 1240px;
+  --gutter: 20px;
+  --section-gap: 110px;
+  --card-gap: 28px;
+
+  /* Typographie */
+  --font: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
